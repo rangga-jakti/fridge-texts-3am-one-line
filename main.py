@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Write one fridge text from 3:12 in the morning.
+"""Write one fridge text from 3:31 in the morning.
 
-The scene is small and specific: the last dumpling eaten over the
-open fridge door so no plate can testify, the light kept on like a
-loyal accomplice, and then the fridge turns needy and asks for its
-filter to be changed because it can taste everything now.
+Round 1 judged the first line 342 of 4697: three turns shared the
+laugh and the best joke sat in the middle. This version keeps one
+turn only. The fridge stopped humming for 40 seconds, the owner
+opened the door to check on it, and the needy accusation lands on
+the last word.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "3:12am. you ate the last dumpling over my open door so no plate "
-    "could testify. i kept the light on. please change my filter. "
-    "i taste everything now."
+    "3:31am. i stopped humming for 40 seconds and you opened my door "
+    "to check on me. sweet. you only visit when i sound dead."
 )
 
 
@@ -22,12 +22,12 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 160, "the gate allows 1 to 160 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The hour, the crime, the accomplice, and the needy turn.
-    assert line.startswith("3:12am."), "the hour comes first"
-    assert "last dumpling over my open door" in line, "the scene"
-    assert "no plate could testify" in line, "the joke"
-    assert "i kept the light on" in line, "the loyal fridge"
-    assert line.endswith("i taste everything now."), "the needy turn"
+    # The hour, the silence, the visit, and the needy turn last.
+    assert line.startswith("3:31am."), "the hour comes first"
+    assert "stopped humming for 40 seconds" in line, "the silence"
+    assert "opened my door to check on me" in line, "the visit"
+    assert ". sweet. " in line, "the dry beat before the turn"
+    assert line.endswith("you only visit when i sound dead."), "the turn"
 
 
 def main() -> None:
