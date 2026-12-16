@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Write one fridge text from 3:31 in the morning.
+"""Write one fridge text from 3:28 in the morning.
 
-Round 1 judged the first line 342 of 4697: three turns shared the
-laugh and the best joke sat in the middle. This version keeps one
-turn only. The fridge stopped humming for 40 seconds, the owner
-opened the door to check on it, and the needy accusation lands on
-the last word.
+Round 1 judged the first line 342 of 4697 and round 2 judged the
+second 859 of 5163: the needy humming line had no food, no scene,
+and nothing for the owner to be caught doing. This version goes
+back to a concrete midnight crime everyone recognises, four thin
+slices of cake cut one at a time so nobody would notice, with the
+fridge as the dry witness who counted, and the funniest word last.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "3:31am. i stopped humming for 40 seconds and you opened my door "
-    "to check on me. sweet. you only visit when i sound dead."
+    "3:28am. you cut 4 thin slices off the cake, one at a time, "
+    "so nobody would notice. i counted. the cake is now basically a rumor."
 )
 
 
@@ -22,12 +23,12 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 160, "the gate allows 1 to 160 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The hour, the silence, the visit, and the needy turn last.
-    assert line.startswith("3:31am."), "the hour comes first"
-    assert "stopped humming for 40 seconds" in line, "the silence"
-    assert "opened my door to check on me" in line, "the visit"
-    assert ". sweet. " in line, "the dry beat before the turn"
-    assert line.endswith("you only visit when i sound dead."), "the turn"
+    # The hour, the slices, the motive, the witness, the punchline last.
+    assert line.startswith("3:28am."), "the hour comes first"
+    assert "cut 4 thin slices off the cake, one at a time" in line
+    assert "so nobody would notice" in line, "the motive"
+    assert ". i counted. " in line, "the fridge was watching"
+    assert line.endswith("the cake is now basically a rumor."), "the turn"
 
 
 def main() -> None:
